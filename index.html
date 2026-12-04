@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melitta · Café fresquinho, passado no filtro (conceito)</title>
+<meta name="description" content="Projeto conceitual não oficial de página de vendas para a Melitta: cafés, filtros, suportes e acessórios em 3D, com carrinho de demonstração.">
+<meta name="robots" content="noindex, nofollow, noimageindex, noarchive">
+<meta property="og:title" content="Melitta · Café fresquinho (conceito NG STUDIO)">
+<meta property="og:description" content="Proposta de página de vendas: produtos em 3D, a história do café coado na rolagem e carrinho de demonstração.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-800.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/figtree-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/pacote/tradicional/frente.webp">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=5">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sacola" viewBox="0 0 32 32"><path d="M7 11h18l-1.3 14.2a2 2 0 0 1-2 1.8H10.3a2 2 0 0 1-2-1.8zM12 11V9.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 32 32"><path d="M7 11h18l-1.3 14.2a2 2 0 0 1-2 1.8H10.3a2 2 0 0 1-2-1.8zM12 11V9.5a4 4 0 0 1 8 0V11M16 15v7M12.5 18.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-girar" viewBox="0 0 32 32"><path d="M24.5 12A9 9 0 0 0 8 10.5M7.5 20a9 9 0 0 0 16.5 1.5M8 5.5v5h5M24 26.5v-5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 32 32"><path d="M9 9l14 14M23 9L9 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 32 32"><path d="M9 16h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-soma" viewBox="0 0 32 32"><path d="M16 9v14M9 16h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-desce" viewBox="0 0 32 32"><path d="M16 6v19M9 18l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cone" viewBox="0 0 32 32"><path d="M5 7h22l-6 18H11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.4 11.5l1.4-1 1.4 1 1.4-1M25.6 11.5l-1.4-1-1.4 1-1.4-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gota" viewBox="0 0 32 32"><path d="M16 5c4.5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3.5-8 8-14zM12.5 19.5a3.5 3.5 0 0 0 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-costura" viewBox="0 0 32 32"><path d="M6 6v20M26 6v20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 9l3 2.5L6 14l3 2.5L6 19l3 2.5L6 24M26 9l-3 2.5 3 2.5-3 2.5 3 2.5-3 2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-whats" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5zm0 22.6c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A10.2 10.2 0 1 1 16 26.1zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.4 8.4 0 0 1-4.2-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></symbol>
+</svg>
+
+<a class="pular" href="#loja">Pular para a loja</a>
+
+<header class="barra">
+  <a class="barra-marca" href="#topo" aria-label="Melitta, início"><img src="assets/img/logo-melitta.webp" alt="Melitta" width="116" height="75"></a>
+  <nav class="barra-nav" aria-label="Seções">
+    <a href="#topo">Do pacote à xícara</a>
+    <a href="#loja" data-ir-filtro="cafe">Cafés</a>
+    <a href="#loja" data-ir-filtro="coar">Para coar e servir</a>
+  </nav>
+  <button class="btn-carrinho" type="button" aria-haspopup="dialog" aria-controls="carrinho">
+    <svg aria-hidden="true"><use href="#i-sacola"/></svg><span class="rotulo">Carrinho</span>
+    <span class="conta" aria-live="polite"><span class="sr">itens no carrinho: </span><b>0</b></span>
+  </button>
+</header>
+<p class="selo-conceito">Conceito não oficial · proposta da NG STUDIO, sem vínculo com a Melitta</p>
+
+<main>
+  <!-- 1. Palco único: o pacote 3D do hero solta o pó no filtro, que vai para a máquina e passa o café no copo Melitta -->
+  <section class="ritual serra" id="topo" data-cap="0" aria-labelledby="hero-titulo">
+    <div class="palco">
+      <div class="graos" aria-hidden="true">
+        <span class="grao longe" style="--x:6%;--y:16%;--s:54px;--d:0.35;--r:-30deg"><img src="assets/graos/g3.webp" alt=""></span>
+        <span class="grao " style="--x:17%;--y:66%;--s:88px;--d:0.7;--r:40deg"><img src="assets/graos/g1.webp" alt=""></span>
+        <span class="grao longe" style="--x:29%;--y:10%;--s:44px;--d:0.3;--r:70deg"><img src="assets/graos/g7.webp" alt=""></span>
+        <span class="grao perto" style="--x:-4%;--y:50%;--s:200px;--d:1.4;--r:-15deg"><img src="assets/graos/g2.webp" alt=""></span>
+        <span class="grao " style="--x:64%;--y:8%;--s:78px;--d:0.6;--r:-60deg"><img src="assets/graos/g9.webp" alt=""></span>
+        <span class="grao longe" style="--x:76%;--y:62%;--s:50px;--d:0.32;--r:15deg"><img src="assets/graos/g5.webp" alt=""></span>
+        <span class="grao " style="--x:86%;--y:24%;--s:100px;--d:0.8;--r:110deg"><img src="assets/graos/g11.webp" alt=""></span>
+        <span class="grao perto" style="--x:87%;--y:76%;--s:230px;--d:1.6;--r:30deg"><img src="assets/graos/g8.webp" alt=""></span>
+        <span class="grao longe" style="--x:50%;--y:86%;--s:46px;--d:0.28;--r:-80deg"><img src="assets/graos/g12.webp" alt=""></span>
+        <span class="grao " style="--x:41%;--y:4%;--s:62px;--d:0.5;--r:20deg"><img src="assets/graos/g4.webp" alt=""></span>
+        <span class="grao longe" style="--x:12%;--y:36%;--s:40px;--d:0.25;--r:140deg"><img src="assets/graos/g6.webp" alt=""></span>
+        <span class="grao longe" style="--x:93%;--y:46%;--s:44px;--d:0.3;--r:-40deg"><img src="assets/graos/g10.webp" alt=""></span>
+        <span class="grao " style="--x:24%;--y:88%;--s:60px;--d:0.55;--r:75deg"><img src="assets/graos/g13.webp" alt=""></span>
+        <span class="grao " style="--x:70%;--y:90%;--s:70px;--d:0.6;--r:-20deg"><img src="assets/graos/g3.webp" alt=""></span>
+        <span class="grao longe" style="--x:58%;--y:30%;--s:36px;--d:0.22;--r:95deg"><img src="assets/graos/g7.webp" alt=""></span>
+        <span class="grao " style="--x:3%;--y:84%;--s:70px;--d:0.9;--r:55deg"><img src="assets/graos/g9.webp" alt=""></span>
+      </div>
+
+      <div class="gigas" aria-hidden="true">
+        <p class="giga-cap" data-c="1"><span>Do pacote</span><span>ao filtro</span></p>
+        <p class="giga-cap" data-c="2"><span>A máquina</span><span>passa</span></p>
+        <p class="giga-cap" data-c="3"><span>Tá</span><span>servido</span></p>
+      </div>
+
+      <h1 class="hero-titulo" id="hero-titulo">
+        <span class="h-pre">O café</span>
+        <span class="h-giga">Fresquinho</span>
+        <span class="h-pos">passado no filtro desde 1908</span>
+      </h1>
+
+      <canvas class="ritual-tela" role="img" aria-label="O pacote de Café Melitta Tradicional solta o pó no filtro de papel dentro do suporte vermelho, o filtro se encaixa numa máquina de café vermelha e a máquina passa o café num copo com a marca Melitta."></canvas>
+
+      <div class="hero-pacote caixa3d" data-caixa="tradicional" data-hero tabindex="0" role="img" aria-label="Pacote do Café Melitta Tradicional 500 g em 3D. Arraste ou use as setas para girar.">
+        <img class="caixa-foto" src="assets/pacote/tradicional/frente.webp" alt="" width="516" height="872" fetchpriority="high">
+      </div>
+
+      <div class="hero-oferta">
+        <p class="hero-desc">Melitta Tradicional, 500 g a vácuo. Torra média, encorpado, do jeito que o café de casa pede.</p>
+        <div class="preco preco-claro"><s>R$ 25,90</s><strong>R$ 24,60</strong></div>
+        <button class="btn-comprar" type="button" data-add="tradicional" data-abrir aria-label="Comprar Café Tradicional 500 g por R$ 24,60">
+          <svg aria-hidden="true"><use href="#i-sacola"/></svg><span>Comprar agora</span>
+        </button>
+      </div>
+      <p class="hero-dica" aria-hidden="true"><svg><use href="#i-desce"/></svg>role para passar o café</p>
+
+      <h2 class="sr">Do pacote à xícara</h2>
+      <ol class="capitulos">
+        <li class="cap" data-c="1">
+          <h3>O pó sai do pacote.</h3>
+          <p>O Tradicional cai direto no filtro de papel 103, firme no suporte. Sem pano, sem coador de molho.</p>
+        </li>
+        <li class="cap" data-c="2">
+          <h3>O filtro vai pra máquina.</h3>
+          <p>O mesmo suporte encaixa na máquina, que passa a água quente sem pressa sobre o pó.</p>
+        </li>
+        <li class="cap" data-c="3">
+          <h3>Passou. Tá fresquinho.</h3>
+          <p>O café coado que Melitta Bentz inventou em 1908, direto no copo.</p>
+        </li>
+      </ol>
+      <div class="trilho" aria-hidden="true"><i class="cheio"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 3. Faixa de filtro: corre com a rolagem, não sozinha -->
+  <div class="faixa" aria-hidden="true"><div class="faixa-janela">
+    <p class="faixa-texto"><span>Fresquinho desde 1908</span><b>✱</b><span>Melitta</span><b>✱</b><span>Passado na hora</span><b>✱</b><span>Fresquinho desde 1908</span><b>✱</b><span>Melitta</span><b>✱</b><span>Passado na hora</span><b>✱</b><span>Fresquinho desde 1908</span><b>✱</b><span>Melitta</span><b>✱</b></p></div>
+  </div>
+
+  <!-- 4. Loja: grade de produtos em 3D com preços reais -->
+  <section class="loja" id="loja" aria-labelledby="loja-titulo">
+    <div class="loja-topo">
+      <h2 id="loja-titulo">Um café pra <em>cada manhã</em></h2>
+      <p>Gire cada produto com o dedo ou o mouse. Preços da loja Melitta.</p>
+      <div class="filtros" role="group" aria-label="Filtrar produtos">
+        <button type="button" aria-pressed="true" data-filtro="todos">Tudo</button>
+        <button type="button" aria-pressed="false" data-filtro="cafe">Cafés</button>
+        <button type="button" aria-pressed="false" data-filtro="coar">Para coar e servir</button>
+      </div>
+    </div>
+
+    <div class="grade">
+      <article class="item t-vermelho" data-id="tradicional" data-tipo="cafe">
+        <div class="item-palco caixa3d" data-caixa="tradicional" tabindex="0" role="img" aria-label="Café Tradicional 500 g em 3D. Arraste ou use as setas para girar.">
+          <img class="caixa-foto" src="assets/pacote/tradicional/frente.webp" alt="" width="516" height="872" loading="lazy">
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Tradicional <span>500 g</span></h3>
+          <p class="item-tag">Torra média · a vácuo</p>
+          <div class="preco"><s>R$ 25,90</s><strong>R$ 24,60</strong></div>
+          <button class="btn-add" type="button" data-add="tradicional" aria-label="Adicionar Tradicional 500 g ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item t-cafe" data-id="extraforte" data-tipo="cafe">
+        <div class="item-palco caixa3d" data-caixa="extraforte" tabindex="0" role="img" aria-label="Café Extraforte 500 g em 3D. Arraste ou use as setas para girar.">
+          <img class="caixa-foto" src="assets/pacote/extraforte/frente.webp" alt="" width="516" height="872" loading="lazy">
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Extraforte <span>500 g</span></h3>
+          <p class="item-tag">Torra moderadamente escura</p>
+          <div class="preco"><s>R$ 25,90</s><strong>R$ 24,60</strong></div>
+          <button class="btn-add" type="button" data-add="extraforte" aria-label="Adicionar Extraforte 500 g ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item t-areia" data-id="descafeinado" data-tipo="cafe">
+        <div class="item-palco caixa3d" data-caixa="descafeinado" tabindex="0" role="img" aria-label="Café Descafeinado 250 g em 3D. Arraste ou use as setas para girar.">
+          <img class="caixa-foto" src="assets/pacote/descafeinado/frente.webp" alt="" width="516" height="872" loading="lazy">
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Descafeinado <span>250 g</span></h3>
+          <p class="item-tag">Sem cafeína · torra média</p>
+          <div class="preco"><strong>R$ 25,90</strong></div>
+          <button class="btn-add" type="button" data-add="descafeinado" aria-label="Adicionar Descafeinado 250 g ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item item-largo t-vermelho-escuro" data-id="kit" data-tipo="coar">
+        <div class="item-palco giro" tabindex="0" role="img" aria-label="Kit com Café Tradicional, filtro 103 e suporte 103 preto. Arraste para inclinar.">
+          <div class="giro-camada"><img class="ativa" src="assets/produtos/kit-1.webp?v=2" alt="" width="640" height="501" loading="lazy"></div>
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Tradicional 500 g + Filtro 103 + Suporte 103 preto</h3>
+          <p class="item-tag">Kit do café coado</p>
+          <div class="preco"><s>R$ 46,70</s><strong>R$ 41,10</strong></div>
+          <button class="btn-add" type="button" data-add="kit" aria-label="Adicionar o kit do café coado ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item t-verde" data-id="capsula" data-tipo="cafe">
+        <div class="item-palco caixa3d" data-caixa="capsula" tabindex="0" role="img" aria-label="Caixa de cápsulas Espresso Intenso em 3D. Arraste ou use as setas para girar.">
+          <img class="caixa-foto" src="assets/pacote/capsula/frente.webp" alt="" width="440" height="860" loading="lazy">
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Espresso Intenso <span>10 cápsulas</span></h3>
+          <p class="item-tag">Cápsulas de alumínio · intensidade 10</p>
+          <div class="preco"><strong>R$ 22,90</strong></div>
+          <button class="btn-add" type="button" data-add="capsula" aria-label="Adicionar cápsulas Espresso Intenso ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item t-caramelo" data-id="cerrado" data-tipo="cafe">
+        <div class="item-palco giro" tabindex="0" role="img" aria-label="Café Regiões Brasileiras Cerrado em três ângulos. Arraste ou use as setas para girar.">
+          <div class="giro-camada">
+            <img class="ativa" src="assets/produtos/cerrado-1.webp" alt="" width="359" height="829" loading="lazy">
+            <img src="assets/produtos/cerrado-2.webp" alt="" width="355" height="853" loading="lazy">
+            <img src="assets/produtos/cerrado-3.webp" alt="" width="363" height="839" loading="lazy">
+          </div>
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Cerrado <span>250 g</span></h3>
+          <p class="item-tag">Regiões Brasileiras · gourmet</p>
+          <div class="preco"><strong>R$ 25,90</strong></div>
+          <button class="btn-add" type="button" data-add="cerrado" aria-label="Adicionar Café Cerrado 250 g ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item t-creme" data-id="filtro103" data-tipo="coar">
+        <div class="item-palco caixa3d" data-caixa="filtro103" tabindex="0" role="img" aria-label="Caixa do filtro de papel 103 em 3D. Arraste ou use as setas para girar.">
+          <img class="caixa-foto" src="assets/pacote/filtro103/frente.webp" alt="" width="600" height="860" loading="lazy">
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Filtro de papel <span>103</span></h3>
+          <p class="item-tag">Com microfuros · 30 unidades</p>
+          <div class="preco"><strong>R$ 5,90</strong></div>
+          <button class="btn-add" type="button" data-add="filtro103" aria-label="Adicionar filtro de papel 103 ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item t-areia" data-id="suporte" data-tipo="coar">
+        <div class="item-palco giro" tabindex="0" role="img" aria-label="Suporte Melitta 100 vermelho em dois ângulos. Arraste ou use as setas para girar.">
+          <div class="giro-camada">
+            <img class="ativa" src="assets/produtos/suporte-1.webp" alt="" width="640" height="441" loading="lazy">
+            <img src="assets/produtos/suporte-2.webp" alt="" width="640" height="551" loading="lazy">
+          </div>
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Suporte 100 <span>vermelho</span></h3>
+          <p class="item-tag">Para filtros 100</p>
+          <div class="preco"><s>R$ 9,90</s><strong>R$ 8,42</strong></div>
+          <button class="btn-add" type="button" data-add="suporte" aria-label="Adicionar suporte 100 vermelho ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item t-verde" data-id="chaleira" data-tipo="coar">
+        <div class="item-palco giro" tabindex="0" role="img" aria-label="Chaleira Barista de inox. Arraste para inclinar.">
+          <div class="giro-camada"><img class="ativa" src="assets/produtos/chaleira-1.webp" alt="" width="640" height="427" loading="lazy"></div>
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Chaleira Barista <span>700 ml</span></h3>
+          <p class="item-tag">Inox · bico fino</p>
+          <div class="preco"><s>R$ 289,90</s><strong>R$ 246,42</strong></div>
+          <button class="btn-add" type="button" data-add="chaleira" aria-label="Adicionar Chaleira Barista ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+
+      <article class="item item-largo t-cafe" data-id="garrafa" data-tipo="coar">
+        <div class="item-palco giro" tabindex="0" role="img" aria-label="Garrafa térmica vermelha em dois ângulos. Arraste ou use as setas para girar.">
+          <div class="giro-camada">
+            <img class="ativa" src="assets/produtos/garrafa-1.webp" alt="" width="413" height="686" loading="lazy">
+            <img src="assets/produtos/garrafa-2.webp" alt="" width="449" height="691" loading="lazy">
+          </div>
+        </div>
+        <div class="item-info">
+          <h3 class="item-nome">Garrafa térmica vermelha <span>1,5 L</span></h3>
+          <p class="item-tag">Para servir · inox</p>
+          <div class="preco"><s>R$ 249,90</s><strong>R$ 212,42</strong></div>
+          <button class="btn-add" type="button" data-add="garrafa" aria-label="Adicionar garrafa térmica vermelha ao carrinho"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Adicionar</span></button>
+        </div>
+      </article>
+    </div>
+    <p class="loja-nota">Preços consultados na loja Melitta em 03/12/2026, só para demonstração.</p>
+  </section>
+
+  <!-- 5. Por que o filtro: três fatos da marca -->
+  <section class="fatos serra" aria-labelledby="fatos-titulo">
+    <h2 id="fatos-titulo">O filtro é nosso. <em>Desde 1908.</em></h2>
+    <div class="fatos-corpo">
+      <svg class="fatos-filtro" viewBox="0 0 400 440" aria-hidden="true">
+        <defs><pattern id="furos" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="#D9CFBE"/></pattern></defs>
+        <path d="M40 40 H360 L246 404 H154 Z" fill="#FBFAF5"/>
+        <path d="M40 40 H360 L246 404 H154 Z" fill="url(#furos)"/>
+        <polyline points="46.0,42.0 60.8,57.0 55.5,72.0 70.2,87.0 65.0,102.0 79.8,117.0 74.5,132.0 89.2,147.0 84.0,162.0 98.8,177.0 93.5,192.0 108.2,207.0 103.0,222.0 117.8,237.0 112.5,252.0 127.2,267.0 122.0,282.0 136.8,297.0 131.5,312.0 146.2,327.0 141.0,342.0 155.8,357.0 150.5,372.0 165.2,387.0 160.0,402.0" fill="none" stroke="#D9CFBE" stroke-width="3" stroke-linejoin="round"/>
+        <polyline points="354.0,42.0 339.2,57.0 344.5,72.0 329.8,87.0 335.0,102.0 320.2,117.0 325.5,132.0 310.8,147.0 316.0,162.0 301.2,177.0 306.5,192.0 291.8,207.0 297.0,222.0 282.2,237.0 287.5,252.0 272.8,267.0 278.0,282.0 263.2,297.0 268.5,312.0 253.8,327.0 259.0,342.0 244.2,357.0 249.5,372.0 234.8,387.0 240.0,402.0" fill="none" stroke="#D9CFBE" stroke-width="3" stroke-linejoin="round"/>
+        <text x="200" y="262" text-anchor="middle" class="fatos-103">103</text>
+      </svg>
+      <ol class="fatos-lista">
+        <li><h3>Inventado em casa</h3><p>Melitta Bentz furou o fundo de um pote de latão, forrou com o papel do caderno do filho e criou o primeiro filtro de café.</p></li>
+        <li><h3>Microfuros</h3><p>O papel 103 tem microfuros que deixam o café passar rapidinho e seguram o pó.</p></li>
+        <li><h3>Dupla costura</h3><p>As bordas serrilhadas são a costura dupla do filtro, feita para dar mais resistência.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Fechamento -->
+  <section class="final" aria-labelledby="final-titulo">
+    <h2 id="final-titulo"><span class="f-giga">Passa um café?</span></h2>
+    <img class="final-caneca" src="assets/frames/ritual/desktop/f_0126.webp" alt="Máquina de café vermelha passando café num copo com a marca Melitta." width="900" height="895" loading="lazy">
+    <div class="final-acoes">
+      <a class="btn-comprar btn-claro" href="#loja"><svg aria-hidden="true"><use href="#i-sacola"/></svg><span>Escolher meu café</span></a>
+      <button class="btn-comprar btn-contorno" type="button" data-add="kit" data-abrir aria-label="Levar o kit do café coado por R$ 41,10"><svg aria-hidden="true"><use href="#i-mais"/></svg><span>Levar o kit · R$ 41,10</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img src="assets/img/logo-melitta.webp" alt="Melitta" width="116" height="75" loading="lazy">
+  <p><strong>Projeto conceitual, não oficial.</strong> Página de vendas criada pela NG STUDIO como proposta para a Melitta, sem vínculo com a marca. Nenhuma venda é feita aqui: o carrinho é só uma demonstração. Fotos dos produtos da loja Melitta; preços consultados em 03/12/2026.</p>
+  <a class="rodape-ng" href="https://wa.me/5511925175306?text=Ol%C3%A1%2C%20NG%20STUDIO!%20Vi%20o%20conceito%20de%20p%C3%A1gina%20de%20vendas%20da%20Melitta." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Feito por NG STUDIO</span></a>
+</footer>
+
+<!-- Carrinho de demonstração -->
+<div class="veu" hidden></div>
+<aside class="carrinho" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="carrinho-titulo" hidden>
+  <div class="carrinho-topo">
+    <h2 id="carrinho-titulo">Seu carrinho</h2>
+    <button class="btn-icone" type="button" data-fechar aria-label="Fechar carrinho"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="carrinho-corpo">
+    <ul class="carrinho-lista"></ul>
+    <div class="carrinho-vazio">
+      <p>O carrinho está vazio.</p>
+      <a href="#loja" data-fechar>Ver os produtos</a>
+    </div>
+  </div>
+  <div class="carrinho-pe">
+    <p class="economia" hidden>Você economiza <b></b></p>
+    <p class="total"><span>Total</span><b>R$ 0,00</b></p>
+    <button class="btn-finalizar" type="button">Finalizar compra</button>
+    <div class="demo" hidden tabindex="-1">
+      <h3>Isto é uma demonstração.</h3>
+      <p>Nenhum pedido foi feito e nenhum dado foi pedido. Na versão real, este botão leva ao checkout da loja Melitta, com o carrinho já montado.</p>
+    </div>
+  </div>
+</aside>
+<div class="aviso" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js?v=5"></script>
+</body>
+</html>
