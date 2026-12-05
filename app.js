@@ -202,7 +202,7 @@ class Quadros {
     return true;
   }
 }
-const q = new Quadros($(".ritual-tela", ritual), `assets/frames/ritual/${celular ? "mobile" : "desktop"}/f_{n}.webp?v=5`);
+const q = new Quadros($(".ritual-tela", ritual), `assets/frames/ritual/${celular ? "mobile" : "desktop"}/f_{n}.webp?v=6`);
 const gigas = $$(".giga-cap", ritual), caps = $$(".cap", ritual), trilho = $$(".trilho i", ritual);
 let cap = -1, baixando = false;
 function baixar() { // os quadros descem em ordem, 4 de cada vez, só depois que a pessoa começa a rolar

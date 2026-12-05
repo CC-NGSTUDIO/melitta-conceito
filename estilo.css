@@ -1,5 +1,5 @@
 /* Melitta (conceito) · página de vendas. CSS puro. */
-@font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage-800.woff2") format("woff2"); font-weight: 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage-800.woff2") format("woff2"); font-weight: 800; font-stretch: 75% 100%; font-display: block; } /* só títulos: espera a fonte (pré-carregada) em vez de trocar e pular */
 @font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
 :root {
@@ -27,6 +27,8 @@ body { margin: 0; font-family: var(--texto); font-size: 1.0625rem; line-height: 
 img, canvas, svg { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -58,6 +60,7 @@ main { overflow-x: clip; }
   display: flex; align-items: center; gap: 24px; padding: 8px 8px 8px 18px; border-radius: 999px;
   background: var(--creme); box-shadow: 0 6px 24px rgba(42, 26, 16, .16);
 }
+.barra-marca { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .barra-marca img { height: 38px; width: auto; }
 .barra-nav { display: flex; gap: 4px; margin-left: auto; }
 .barra-nav a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 14px; border-radius: 999px; transition: background-color .2s; }
@@ -89,7 +92,7 @@ main { overflow-x: clip; }
 /* Preço: "de" riscado, "por" grande */
 .preco { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
 .preco s { font-size: .95rem; }
-.preco strong, .qtd output, .total b { font-variant-numeric: tabular-nums; }
+.preco, .qtd output, .total, .conta { font-variant-numeric: tabular-nums; }
 .preco strong { font-family: var(--display); font-stretch: 80%; font-size: 2rem; line-height: 1; letter-spacing: -.01em; }
 .preco .off { align-self: center; font-size: .8rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--creme); color: var(--vermelho); }
 
@@ -120,6 +123,14 @@ main { overflow-x: clip; }
 .giga-cap[data-c="1"] span:last-child { color: var(--vermelho); }
 .giga-cap[data-c="2"] span:last-child { color: #FFE6C2; }
 .giga-cap[data-c="3"] span:last-child { color: var(--caramelo); }
+/* no computador a máquina é alta e fica no meio: as palavras vão uma de cada lado ("A MÁQUINA | PASSA", "TÁ | SERVIDO")
+   e a máquina ocupa o espaço entre elas; empilhadas, ela escondia o "TÁ" e o "PASSA" */
+@media (min-width: 769px) {
+  .giga-cap[data-c="2"], .giga-cap[data-c="3"] { width: 100%; grid-template-columns: 1fr 1fr; column-gap: 50vh; font-size: min(9vw, 19vh); }
+  .giga-cap[data-c="2"] span:first-child, .giga-cap[data-c="3"] span:first-child { justify-self: end; }
+  .giga-cap[data-c="2"] span:last-child, .giga-cap[data-c="3"] span:last-child { justify-self: start; }
+  .giga-cap[data-c="2"] { font-size: min(7.2vw, 15vh); } /* "A MÁQUINA" é longa: cabe à esquerda com respiro */
+}
 
 .hero-titulo {
   position: absolute; z-index: 2; left: 50%; top: 47%; transform: translate(-50%, -50%); display: inline-grid; text-transform: uppercase; text-align: center; pointer-events: none;
@@ -296,7 +307,7 @@ main { overflow-x: clip; }
 }
 @media (max-width: 768px) {
   .barra { padding: 6px 6px 6px 14px; gap: 10px; }
-  .selo-conceito { --selo-topo: 76px; font-size: .6875rem; }
+  .selo-conceito { --selo-topo: 72px; font-size: .75rem; line-height: 1.25; padding: 4px 12px; text-wrap: balance; }
   .barra-marca img { height: 32px; }
   .barra-nav { display: none; }
   .barra-nav + .btn-carrinho { margin-left: auto; height: 44px; }
@@ -312,7 +323,7 @@ main { overflow-x: clip; }
   .hero-desc { grid-column: 1 / -1; font-size: .95rem; }
   .hero-dica { display: none; }
   .grao { width: calc(var(--s) * .55); }
-  .gigas { place-items: start center; padding-top: 12svh; }
+  .gigas { place-items: start center; padding-top: max(12svh, 132px); } /* abaixo da barra e do selo de conceito */
   .giga-cap { font-size: 17vw; }
   .capitulos { left: 16px; right: 16px; width: auto; bottom: 4svh; }
   .cap h3 { font-size: 2rem; }
