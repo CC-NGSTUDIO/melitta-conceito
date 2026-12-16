@@ -16,8 +16,25 @@
 <link rel="preload" as="image" href="assets/pacote/tradicional/frente.webp">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 <link rel="stylesheet" href="estilo.css?v=8">
+<style id="cg-estilo">
+.cg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:var(--cg-texto);pointer-events:auto}
+.cg::before{content:"";position:absolute;inset:0;background:var(--cg-fundo);transition:opacity .7s cubic-bezier(.65,0,.35,1) .15s}
+html:not(.cg-on) .cg{display:none}
+html.cg-on .barra-marca img{opacity:0}
+.cg-caixa{position:relative;display:grid;justify-items:center;gap:20px;width:min(300px,68vw)}
+.cg-logo{display:block;width:auto;max-width:100%;height:clamp(44px,8vw,72px);transform-origin:center;transition:transform .85s cubic-bezier(.76,0,.24,1);animation:cg-entra 1.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes cg-entra{from{transform:perspective(700px) rotateY(-540deg) scale(.55);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+.cg-barra{width:100%;height:2px;border-radius:2px;background:color-mix(in srgb,var(--cg-texto) 18%,transparent);overflow:hidden;transition:opacity .3s}
+.cg-barra i{display:block;height:100%;background:var(--cg-acento);transform-origin:left;transform:scaleX(0)}
+.cg-num{font:600 12px/1 var(--cg-fonte);letter-spacing:.16em;font-variant-numeric:tabular-nums;opacity:.8;transition:opacity .3s}
+.cg.fora{pointer-events:none}
+.cg.fora::before,.cg.fora .cg-barra,.cg.fora .cg-num{opacity:0}
+@media (prefers-reduced-motion:reduce){.cg-logo{animation:none;transition:none}.cg::before{transition:opacity .4s}}
+</style>
+<script src="carregando.js?v=1"></script>
 </head>
 <body>
+<div class="cg" id="carregando" aria-hidden="true" data-alvo=".barra-marca img" data-quadros="assets/frames/ritual/desktop/f_{n}.webp?v=6" data-quadros-m="assets/frames/ritual/mobile/f_{n}.webp?v=6" data-total="126" data-total-m="126" data-bp="768" style="--cg-fundo:var(--vermelho);--cg-texto:var(--creme);--cg-acento:var(--creme);--cg-fonte:var(--texto)"><div class="cg-caixa"><img class="cg-logo" src="assets/img/logo-melitta.webp" alt="" width="116" height="75"><span class="cg-barra"><i></i></span><span class="cg-num">0%</span></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-sacola" viewBox="0 0 32 32"><path d="M7 11h18l-1.3 14.2a2 2 0 0 1-2 1.8H10.3a2 2 0 0 1-2-1.8zM12 11V9.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-mais" viewBox="0 0 32 32"><path d="M7 11h18l-1.3 14.2a2 2 0 0 1-2 1.8H10.3a2 2 0 0 1-2-1.8zM12 11V9.5a4 4 0 0 1 8 0V11M16 15v7M12.5 18.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
