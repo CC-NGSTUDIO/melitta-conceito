@@ -17,24 +17,41 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 <link rel="stylesheet" href="estilo.css?v=8">
 <style id="cg-estilo">
-.cg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:var(--cg-texto);pointer-events:auto}
-.cg::before{content:"";position:absolute;inset:0;background:var(--cg-fundo);transition:opacity .7s cubic-bezier(.65,0,.35,1) .15s}
+.cg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:var(--cg-texto);overflow:hidden;--m:clamp(20px,5vw,56px)}
 html:not(.cg-on) .cg{display:none}
 html.cg-on .barra-marca img{opacity:0}
-.cg-caixa{position:relative;display:grid;justify-items:center;gap:20px;width:min(300px,68vw)}
-.cg-logo{display:block;width:auto;max-width:100%;height:clamp(44px,8vw,72px);transform-origin:center;transition:transform .85s cubic-bezier(.76,0,.24,1);animation:cg-entra 1.3s cubic-bezier(.16,1,.3,1) both}
-@keyframes cg-entra{from{transform:perspective(700px) rotateY(-540deg) scale(.55);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
-.cg-barra{width:100%;height:2px;border-radius:2px;background:color-mix(in srgb,var(--cg-texto) 18%,transparent);overflow:hidden;transition:opacity .3s}
+.cg-fundo{position:absolute;inset:0;background:var(--cg-fundo);clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1) .12s}
+.cg-giga{position:absolute;top:50%;left:0;white-space:nowrap;font:800 clamp(130px,27vw,440px)/1 var(--cg-titulo);text-transform:uppercase;letter-spacing:-.02em;color:color-mix(in srgb,var(--cg-texto) 7%,transparent);transform:translate(12vw,-50%);animation:cg-giga 4.5s linear both;pointer-events:none;transition:opacity .35s}
+@keyframes cg-giga{to{transform:translate(-45%,-50%)}}
+.cg.fora .cg-giga{opacity:0}
+.cg-palco{position:relative;width:min(900px,94vw);height:min(560px,70svh);display:grid;place-items:center}
+.cg-palco>*{grid-area:1/1}
+.cg-cena{position:relative;width:100%;height:100%;display:grid;place-items:center;pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1)}
+.cg-cena>*{grid-area:1/1}
+.cg-logo{position:relative;z-index:3;display:block;height:var(--cg-h);width:auto;max-width:86vw;object-fit:contain;transition:transform .9s cubic-bezier(.76,0,.24,1),filter .6s}
+.cg-info{position:absolute;left:var(--m);right:var(--m);bottom:clamp(18px,5svh,44px);display:flex;align-items:center;gap:14px;font:600 10.5px/1 var(--cg-fonte);letter-spacing:.2em;text-transform:uppercase;transition:opacity .3s}
+.cg-barra{flex:1;height:1px;background:color-mix(in srgb,var(--cg-texto) 16%,transparent);overflow:hidden}
 .cg-barra i{display:block;height:100%;background:var(--cg-acento);transform-origin:left;transform:scaleX(0)}
-.cg-num{font:600 12px/1 var(--cg-fonte);letter-spacing:.16em;font-variant-numeric:tabular-nums;opacity:.8;transition:opacity .3s}
+.cg-num{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
 .cg.fora{pointer-events:none}
-.cg.fora::before,.cg.fora .cg-barra,.cg.fora .cg-num{opacity:0}
-@media (prefers-reduced-motion:reduce){.cg-logo{animation:none;transition:none}.cg::before{transition:opacity .4s}}
+.cg.fora .cg-fundo{clip-path:inset(100% 0 0 0)}
+.cg.fora .cg-info{opacity:0}
+.cg.fora .cg-cena{opacity:0;transform:scale(.94)}
+.cg-linha{position:fixed;z-index:2147483001;height:1px;margin-top:-.5px;background:var(--cg-linha,currentColor);transform-origin:left;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cg-cena,.cg-giga{display:none}.cg-logo,.cg-logo *{animation:none!important;clip-path:none!important;filter:none!important}.cg-fundo,.cg-logo{transition:opacity .4s}.cg.fora .cg-fundo,.cg.fora .cg-logo{clip-path:none;opacity:0}}
+
+.m-grao{width:calc(clamp(52px,12vmin,110px)*var(--s));height:auto;animation:m-vem .6s cubic-bezier(.55,0,1,.45) both,m-vai 1.1s cubic-bezier(.16,1,.3,1) .62s forwards}
+@keyframes m-vem{from{transform:translate(var(--x0),var(--y0)) rotate(var(--r0));filter:blur(4px)}to{transform:translate(var(--x1),var(--y1))}}
+@keyframes m-vai{from{transform:translate(var(--x1),var(--y1))}to{transform:translate(var(--x2),var(--y2)) rotate(var(--r2)) scale(1.5);filter:blur(3px);opacity:0}}
+.m-onda{width:clamp(140px,26vmin,240px);aspect-ratio:1;border-radius:50%;border:2px solid var(--creme);opacity:0;animation:m-onda .9s cubic-bezier(.16,1,.3,1) .6s}
+@keyframes m-onda{from{transform:scale(.2);opacity:.9}to{transform:scale(5);opacity:0}}
+.cg .cg-logo{animation:m-logo .6s cubic-bezier(.34,1.56,.64,1) .58s both}
+@keyframes m-logo{from{transform:scale(.2);opacity:0}}
 </style>
-<script src="carregando.js?v=1"></script>
+<script src="carregando.js?v=4"></script>
 </head>
 <body>
-<div class="cg" id="carregando" aria-hidden="true" data-alvo=".barra-marca img" data-quadros="assets/frames/ritual/desktop/f_{n}.webp?v=6" data-quadros-m="assets/frames/ritual/mobile/f_{n}.webp?v=6" data-total="126" data-total-m="126" data-bp="768" style="--cg-fundo:var(--vermelho);--cg-texto:var(--creme);--cg-acento:var(--creme);--cg-fonte:var(--texto)"><div class="cg-caixa"><img class="cg-logo" src="assets/img/logo-melitta.webp" alt="" width="116" height="75"><span class="cg-barra"><i></i></span><span class="cg-num">0%</span></div></div>
+<div class="cg" id="carregando" aria-hidden="true" data-alvo=".barra-marca img" data-menu=".barra-nav > a, .barra > .btn-carrinho" data-min="2100" data-quadros="assets/frames/ritual/desktop/f_{n}.webp?v=6" data-quadros-m="assets/frames/ritual/mobile/f_{n}.webp?v=6" data-total="126" data-total-m="126" data-bp="768" style="--cg-titulo:var(--display);--cg-fundo:var(--vermelho);--cg-texto:var(--creme);--cg-acento:var(--creme);--cg-linha:var(--vermelho);--cg-fonte:var(--texto);--cg-h:clamp(90px,17vmin,150px)"><div class="cg-fundo"></div><span class="cg-giga">Café</span><div class="cg-palco"><div class="cg-cena"><img class="m-grao" src="assets/graos/g1.webp" alt="" style="--x0:77.7vmax;--y0:-8.2vmax;--x1:5.8vmin;--y1:-0.6vmin;--x2:48.2vmax;--y2:-5.1vmax;--r0:294deg;--r2:-193deg;--s:0.97"><img class="m-grao" src="assets/graos/g2.webp" alt="" style="--x0:63.0vmax;--y0:44.3vmax;--x1:5.5vmin;--y1:3.9vmin;--x2:31.6vmax;--y2:22.2vmax;--r0:181deg;--r2:227deg;--s:0.88"><img class="m-grao" src="assets/graos/g3.webp" alt="" style="--x0:37.1vmax;--y0:63.4vmax;--x1:2.4vmin;--y1:4.1vmin;--x2:28.4vmax;--y2:48.5vmax;--r0:99deg;--r2:-245deg;--s:1.00"><img class="m-grao" src="assets/graos/g4.webp" alt="" style="--x0:31.6vmax;--y0:75.0vmax;--x1:2.7vmin;--y1:6.4vmin;--x2:16.0vmax;--y2:38.0vmax;--r0:-269deg;--r2:15deg;--s:0.91"><img class="m-grao" src="assets/graos/g5.webp" alt="" style="--x0:-25.5vmax;--y0:79.2vmax;--x1:-2.3vmin;--y1:7.2vmin;--x2:-17.2vmax;--y2:53.4vmax;--r0:104deg;--r2:195deg;--s:1.13"><img class="m-grao" src="assets/graos/g6.webp" alt="" style="--x0:-38.0vmax;--y0:65.2vmax;--x1:-2.1vmin;--y1:3.6vmin;--x2:-23.1vmax;--y2:39.7vmax;--r0:-36deg;--r2:186deg;--s:1.05"><img class="m-grao" src="assets/graos/g7.webp" alt="" style="--x0:-72.8vmax;--y0:23.0vmax;--x1:-7.8vmin;--y1:2.5vmin;--x2:-45.5vmax;--y2:14.4vmax;--r0:246deg;--r2:157deg;--s:0.96"><img class="m-grao" src="assets/graos/g8.webp" alt="" style="--x0:-79.2vmax;--y0:-12.9vmax;--x1:-8.5vmin;--y1:-1.4vmin;--x2:-53.8vmax;--y2:-8.8vmax;--r0:-133deg;--r2:74deg;--s:1.13"><img class="m-grao" src="assets/graos/g9.webp" alt="" style="--x0:-64.3vmax;--y0:-45.0vmax;--x1:-6.2vmin;--y1:-4.3vmin;--x2:-32.0vmax;--y2:-22.4vmax;--r0:287deg;--r2:13deg;--s:0.83"><img class="m-grao" src="assets/graos/g10.webp" alt="" style="--x0:-62.1vmax;--y0:-54.8vmax;--x1:-6.7vmin;--y1:-5.9vmin;--x2:-27.1vmax;--y2:-23.9vmax;--r0:-232deg;--r2:160deg;--s:1.10"><img class="m-grao" src="assets/graos/g11.webp" alt="" style="--x0:-30.9vmax;--y0:-69.9vmax;--x1:-2.5vmin;--y1:-5.6vmin;--x2:-14.9vmax;--y2:-33.7vmax;--r0:-254deg;--r2:126deg;--s:1.02"><img class="m-grao" src="assets/graos/g12.webp" alt="" style="--x0:13.0vmax;--y0:-82.2vmax;--x1:1.4vmin;--y1:-8.8vmin;--x2:7.2vmax;--y2:-45.6vmax;--r0:-264deg;--r2:57deg;--s:0.70"><img class="m-grao" src="assets/graos/g13.webp" alt="" style="--x0:38.5vmax;--y0:-67.9vmax;--x1:4.3vmin;--y1:-7.6vmin;--x2:28.3vmax;--y2:-49.8vmax;--r0:-2deg;--r2:9deg;--s:0.77"><img class="m-grao" src="assets/graos/g1.webp" alt="" style="--x0:67.0vmax;--y0:-49.0vmax;--x1:4.5vmin;--y1:-3.3vmin;--x2:46.0vmax;--y2:-33.7vmax;--r0:86deg;--r2:125deg;--s:0.91"><span class="m-onda"></span></div><img class="cg-logo" src="assets/img/logo-melitta.webp" alt="" width="232" height="150"></div><div class="cg-info"><span>Carregando</span><span class="cg-barra"><i></i></span><span class="cg-num">0%</span></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-sacola" viewBox="0 0 32 32"><path d="M7 11h18l-1.3 14.2a2 2 0 0 1-2 1.8H10.3a2 2 0 0 1-2-1.8zM12 11V9.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-mais" viewBox="0 0 32 32"><path d="M7 11h18l-1.3 14.2a2 2 0 0 1-2 1.8H10.3a2 2 0 0 1-2-1.8zM12 11V9.5a4 4 0 0 1 8 0V11M16 15v7M12.5 18.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
